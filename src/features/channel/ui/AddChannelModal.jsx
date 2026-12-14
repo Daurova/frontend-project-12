@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { notifications } from '@mantine/notifications';
 import filter from 'leo-profanity';
 
-filter.loadDictionary('ru');
+filter.add(filter.getDictionary('ru'));
 
 export function AddChannelModal({ opened, onClose, existingChannels }) {
   const {t} = useTranslation()
