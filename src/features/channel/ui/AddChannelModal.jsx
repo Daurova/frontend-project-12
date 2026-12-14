@@ -1,17 +1,16 @@
 import { useForm } from '@mantine/form';
 import { Modal, TextInput, Button, Stack, Group } from '@mantine/core';
 import { useCreateChannel } from '../../../entities/channel/model/useChannels';
-// import { useEffect, useRef } from 'react'; // <--- убрали useEffect и useRef
 import { useTranslation } from 'react-i18next';
 import { notifications } from '@mantine/notifications';
 import filter from 'leo-profanity';
 
-filter.add(filter.getDictionary('ru'));
+filter.loadDictionary('ru');
+filter.add(filter.getDictionary('en'));
 
 export function AddChannelModal({ opened, onClose, existingChannels }) {
-  const {t} = useTranslation()
+  const { t } = useTranslation();
   const { mutate: createChannel, isPending } = useCreateChannel();
-  // const inputRef = useRef(null); // <--- убрали
 
   const form = useForm({
     initialValues: { name: '' },
@@ -20,7 +19,6 @@ export function AddChannelModal({ opened, onClose, existingChannels }) {
         if (!value) return t('validation.required');
         if (value.length < 3) return t('validation.usernameMin');
         if (value.length > 20) return t('validation.usernameMax');
-        if (filter.check(value)) return t('validation.channelNameProfanity'); 
         if (existingChannels?.some((c) => c.name === value)) {
           return t('validation.channelNameExists');
         }
@@ -29,16 +27,16 @@ export function AddChannelModal({ opened, onClose, existingChannels }) {
     },
   });
 
-  // useEffect с фокусом УДАЛЕН
-
   const handleSubmit = (values) => {
-    createChannel(values.name, {
+    const cleanName = filter.clean(values.name);
+    console.log(cleanName)
+    createChannel(cleanName, {
       onSuccess: () => {
         notifications.show({
           title: t('notifications.channelCreated'),
-          message: `# ${values.name}`,
+          message: `# ${cleanName}`,
           color: 'green',
-          });
+        });
         form.reset();
         onClose();
       },
@@ -46,12 +44,10 @@ export function AddChannelModal({ opened, onClose, existingChannels }) {
   };
 
   return (
-    // Добавили trapFocus={false}
     <Modal opened={opened} onClose={onClose} title={t('channels.add')} trapFocus={false}>
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <Stack>
           <TextInput
-            // ref={inputRef} // <--- убрали
             label={t('channels.channelName')}
             placeholder={t('channels.channelPlaceholder')}
             disabled={isPending}
