@@ -3,11 +3,9 @@ import { Modal, TextInput, Button, Stack, Group } from '@mantine/core';
 import { useCreateChannel } from '../../../entities/channel/model/useChannels';
 import { useTranslation } from 'react-i18next';
 import { notifications } from '@mantine/notifications';
-import filter from 'leo-profanity';
+import filter from '../../../shared/lib/profanity'
 
-filter.loadDictionary('ru');
-filter.add(filter.getDictionary('en'));
-
+console.log(filter)
 export function AddChannelModal({ opened, onClose, existingChannels }) {
   const { t } = useTranslation();
   const { mutate: createChannel, isPending } = useCreateChannel();

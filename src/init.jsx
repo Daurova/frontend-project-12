@@ -17,6 +17,7 @@ import { StoreProvider } from "./app/store/StoreProvider.jsx";
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 
+
 const logSocket = debug("chat:socket");
 
 const init = async (socket) => {

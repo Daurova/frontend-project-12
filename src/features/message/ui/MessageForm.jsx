@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { Alert, TextInput, Button, Group } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useTranslation } from 'react-i18next';  
-import filter from 'leo-profanity';
+import filter from '../../../shared/lib/profanity';
 import { useSendMessage } from '../../../entities/message/model/useMessages';
 
-filter.loadDictionary('ru');
 
 export function MessageForm({ channelId }) {
   const { t } = useTranslation();                
