@@ -15,10 +15,15 @@ export const useMessages = () => {
 export const useSendMessage = () => {
   const queryClient = useQueryClient();
   const token = useAuthStore((state) => state.token);
-  const username = useAuthStore((state) => state.user);
+  // Достаем объект пользователя целиком
+  const user = useAuthStore((state) => state.user);
+  
+  // Извлекаем строку с именем. Если user вдруг undefined, будет undefined (сервер это обработает)
+  const username = user?.username; 
 
   return useMutation({
     mutationFn: ({ body, channelId }) =>
+      // Теперь на сервер уходит строка, а не объект
       sendMessage(token, { body, channelId, username }),
 
     onMutate: async (newMessage) => {
@@ -32,10 +37,10 @@ export const useSendMessage = () => {
       queryClient.setQueryData(['messages'], (old = []) => [
         ...old,
         {
-          id: `temp-${Math.random().toString(36).substring(2, 9)}`, // <--- ИСПРАВЛЕНО ТУТ
+          id: `temp-${Math.random().toString(36).substring(2, 9)}`,
           body: newMessage.body,
           channelId: newMessage.channelId,
-          username,
+          username, // <-- Теперь здесь строка, как и ожидает компонент MessageList
           isPending: true, // флаг, что сообщение ещё не отправлено
         },
       ]);
