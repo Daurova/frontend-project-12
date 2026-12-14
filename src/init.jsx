@@ -56,7 +56,7 @@ const init = async (socket) => {
     <I18nextProvider i18n={i18n}>
       <StoreProvider authStore={authStore} chatStore={chatStore}>
         <MantineProvider>
-          <Notifications position="top-center" />
+          <Notifications position="bottom-right" />
           <QueryClientProvider client={queryClient}>
             <BrowserRouter>
               <Sentry.ErrorBoundary fallback={<p>Что-то пошло не так</p>}>
