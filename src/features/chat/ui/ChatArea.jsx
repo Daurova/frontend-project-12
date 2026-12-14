@@ -19,7 +19,8 @@ export function ChatArea({ channels, messages, activeChannelId }) { // <-- до�
   return (
     <Paper withBorder p="md" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem' }}>
-        <span>#</span> <span>{currentChannel?.name}</span>
+        {/* <span>#</span>  */}
+        <span>{currentChannel?.name}</span>
       </h3>
       <h3>
   
