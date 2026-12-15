@@ -1,5 +1,4 @@
 import { Paper, Text, Button, Stack } from '@mantine/core';
-import { IconPlus } from '@tabler/icons-react';
 import { AddChannelModal } from '../../channel/ui/AddChannelModal';
 import { RenameChannelModal } from '../../channel/ui/RenameChannelModal';
 import { RemoveChannelModal } from '../../channel/ui/RemoveChannelModal';

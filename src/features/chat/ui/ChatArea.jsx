@@ -3,7 +3,7 @@ import { MessageList } from '../../../entities/message/ui/MessageList';
 import { MessageForm } from '../../message/ui/MessageForm';
 import { useTranslation } from 'react-i18next';
 
-export function ChatArea({ channels, messages, activeChannelId }) { // <-- добавили пропс
+export function ChatArea({ channels, messages, activeChannelId }) { 
   const { t } = useTranslation(); 
   const currentChannel = channels?.find((c) => c.id === activeChannelId);
   const channelMessages = messages?.filter((m) => m.channelId === activeChannelId);
@@ -19,12 +19,8 @@ export function ChatArea({ channels, messages, activeChannelId }) { // <-- до�
   return (
     <Paper withBorder p="md" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem' }}>
-        {/* <span>#</span>  */}
         <span>{currentChannel?.name}</span>
       </h3>
-      <h3>
-  
-</h3>
       <MessageList messages={channelMessages} />
       <MessageForm channelId={activeChannelId} />
     </Paper>
